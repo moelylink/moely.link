@@ -10,7 +10,7 @@ if (workbox) {
   // workbox.core.skipWaiting(); // 移除此行
   // workbox.core.clientsClaim(); // 移除此行
 
-  const cacheVersion = '-v250504'; // 请在 Service Worker 逻辑或缓存策略重大变化时更新此版本号
+  const cacheVersion = '-v261210'; // 请在 Service Worker 逻辑或缓存策略重大变化时更新此版本号
   const maxEntries = 500;
   const maxAgeDays = 30;
   const maxAgeSeconds = maxAgeDays * 24 * 60 * 60;
@@ -26,12 +26,18 @@ if (workbox) {
     maxAgeSeconds,
   });
 
-  // HTML 文件 (StaleWhileRevalidate 是一个平衡离线访问和更新的好策略)
+  // HTML 页面及站内导航请求 (StaleWhileRevalidate 兼顾切页秒开与后台更新，排除跳转页)
   workbox.routing.registerRoute(
-    /\.html$/,
+    ({ request, url }) => {
+      if (url.origin !== self.location.origin) return false;
+      if (url.pathname.startsWith('/go/') || url.pathname.startsWith('/random/jump') || url.pathname.startsWith('/user/')) {
+        return false;
+      }
+      return request.mode === 'navigate' || /\.html$/.test(url.pathname);
+    },
     new workbox.strategies.StaleWhileRevalidate({
       cacheName: 'html-cache' + cacheVersion,
-      matchOptions: { ignoreSearch: true },
+      matchOptions: { ignoreSearch: false },
       plugins: [
         expirationPlugin,
         cacheableResponsePlugin,
@@ -53,7 +59,7 @@ if (workbox) {
 
   // 公共 CDN 库 (CacheFirst 适合不经常变化的第三方库)
   workbox.routing.registerRoute(
-    /^https:\/\/(?:cdn\.bootcdn\.net|unpkg\.com|cdn\.jsdelivr\.net)/,
+    /^https:\/\/(?:cdn\.bootcdn\.net|unpkg\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)/,
     new workbox.strategies.CacheFirst({
       cacheName: 'cdn-cache' + cacheVersion,
       fetchOptions: {
