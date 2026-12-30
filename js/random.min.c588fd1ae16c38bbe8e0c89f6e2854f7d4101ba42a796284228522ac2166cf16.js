@@ -9,15 +9,15 @@ let masonryInstance=null,allData=[],isLoading=!1,loadedGroups=0;const MAX_GROUPS
                     <br/>By ${e.category} ${t}
                 </div>
             </div>
-        `,n});if(window.sitePromos&&window.sitePromos.length>0){const t=window.sitePromos[Math.floor(Math.random()*window.sitePromos.length)],n=document.createElement("div");n.className="portfolio-item promo-item",n.innerHTML=`
+        `,n});if(window.sitePromos&&window.sitePromos.length>0){const t=window.sitePromos.length;let s=Math.floor(Math.random()*t);try{const e=parseInt(localStorage.getItem("promo_rotation_index"),10);Number.isNaN(e)||(s=(e%t+t)%t),localStorage.setItem("promo_rotation_index",String((s+1)%t))}catch{}const n=window.sitePromos[s],o=document.createElement("div");o.className="portfolio-item promo-item",o.innerHTML=`
             <div class="thumb">
-                <a href="/v/?url=${t.url}" target="_blank" rel="nofollow">
-                    <img class="img-item" src="${t.img}" alt="${t.title}" style="width: 100%; display: block;">
+                <a href="/v/?url=${n.url}" target="_blank" rel="nofollow">
+                    <img class="img-item" src="${n.img}" alt="${n.title}" style="width: 100%; display: block;">
                 </a>
                 <span class="promo-tag">AD</span>
                 <div class="widget-tags">
-                    ${t.title}
-                    <br/>${t.description}
+                    ${n.title}
+                    <br/>${n.description}
                 </div>
             </div>
-        `;const s=Math.floor(Math.random()*e.length);e.splice(s,0,n)}const n=document.createDocumentFragment();e.forEach(e=>n.appendChild(e)),o.appendChild(n),window.jQuery&&typeof window.jQuery.fn.lazyload=="function"&&window.jQuery(e).find("img.lazyload").lazyload({onLoaded:function(){masonryInstance&&masonryInstance.layout()}}),masonryInstance&&(masonryInstance.appended(e),masonryInstance.layout()),imagesLoaded(e,function(){masonryInstance&&masonryInstance.layout(),isLoading=!1,(loadedGroups>=MAX_GROUPS||allData.length===0)&&showEndTip()}).on("progress",function(){masonryInstance&&masonryInstance.layout()})}function handleScroll(){if(loadedGroups>=MAX_GROUPS){showEndTip();return}const e=document.documentElement.scrollHeight,t=window.scrollY||window.pageYOffset,n=window.innerHeight;t+n>=e-1e3&&loadNextBatch()}
+        `;const i=Math.floor(Math.random()*e.length);e.splice(i,0,o)}const n=document.createDocumentFragment();e.forEach(e=>n.appendChild(e)),o.appendChild(n),window.jQuery&&typeof window.jQuery.fn.lazyload=="function"&&window.jQuery(e).find("img.lazyload").lazyload({onLoaded:function(){masonryInstance&&masonryInstance.layout()}}),masonryInstance&&(masonryInstance.appended(e),masonryInstance.layout()),imagesLoaded(e,function(){masonryInstance&&masonryInstance.layout(),isLoading=!1,(loadedGroups>=MAX_GROUPS||allData.length===0)&&showEndTip()}).on("progress",function(){masonryInstance&&masonryInstance.layout()})}function handleScroll(){if(loadedGroups>=MAX_GROUPS){showEndTip();return}const e=document.documentElement.scrollHeight,t=window.scrollY||window.pageYOffset,n=window.innerHeight;t+n>=e-1e3&&loadNextBatch()}
